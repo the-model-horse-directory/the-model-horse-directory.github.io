@@ -1,0 +1,62 @@
+@use "minima/settings" as *;
+
+/**
+ * Link filter buttons
+ */
+.filter-btn {
+  background-color: #f8f8f8;
+  border: 1px solid #e8e8e8;
+  border-radius: 4px;
+  color: #424242;
+  cursor: pointer;
+  font-size: 14px;
+  margin: 0 6px 6px 0;
+  padding: 5px 12px;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: #828282;
+  }
+
+  &.active {
+    background-color: #2a7ae2; // Minima's default brand blue
+    border-color: #2a7ae2;
+    color: #ffffff;
+  }
+}
+
+/**
+ * Collapsible category groups
+ */
+.category-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.category-toggle {
+  font-size: 12px;
+  font-weight: 600;
+  align-self: flex-start;
+  padding: 3px 8px;
+  
+  &:hover {
+    background-color: #efefef;
+  }
+}
+
+.category-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-left: 12px;
+  margin-bottom: 6px;
+  
+  &.hidden {
+    display: none;
+  }
+  
+  .filter-btn {
+    margin: 0;
+  }
+}

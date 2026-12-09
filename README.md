@@ -8,3 +8,4 @@ This project will be a text-based directory of manually curated links to all thi
 # Setup (Work-in-Progress)
 - GitHub Pages hosting (https://docs.github.com/en/pages), no custom domain name.
 - Static site generation via Jekyll (https://jekyllrb.com/)
+- Placeholder icons (until I can doodle some) via https://fontawesome.com/search?ic=free-collection

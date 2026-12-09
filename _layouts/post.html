@@ -1,0 +1,31 @@
+---
+layout: default
+---
+<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
+        {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+        {{ page.date | date: date_format }}
+      </time>
+      {%- if page.author -%}
+        • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card" itemprop="name">{{ page.author }}</span></span>
+      {%- endif -%}</p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><strong>Target URL:</strong> <a href="{{ page.target_url }}">{{ page.target_url }}</a></p>
+    {% assign sibling_links = page.sibling_links | strip %}
+    {% if sibling_links != "" %}
+      <p><a href="{{ '/sibling-links/' | relative_url }}?group={{ page.sibling_links | url_encode }}">Sibling Links</a></p>
+    {% endif %}
+    <p><strong>Categories:</strong> {{ page.categories | join: ", " }}</p>
+    <p><strong>Short Description:</strong> {{ page.short_description }}</p>
+    <p><strong>Date added to directory:</strong> {{ page.date | date: date_format }}</p>
+    <p><strong>Date of last validated link check:</strong> {{ page.last_validated | date: date_format }}</p>
+  </div>
+
+  <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
+</article>

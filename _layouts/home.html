@@ -12,28 +12,70 @@ layout: default
   {%- if site.posts.size > 0 -%}
     <h2 class="post-list-heading">{{ page.list_title | default: "" }}</h2>
 
-    {% assign model_horse_types = site.data["manufacturer-categories"]["manufacturer-categories"] %}
-
+    {% assign model_horse_types = site.data["manufacturer-categories"].manufacturers %}
+    {% assign content_types = site.data["content-types-categories"].content_types %}
+    {% assign marketplace_types = site.data["marketplace-categories"].marketplace_types %}
+    {% assign restriction_types = site.data["restriction-categories"].restriction_types %}
+    {% assign link_type_items = "" | split: "" %}
+    {% for link_type_category in site.data["link-types-categories"].categories %}
+      {% assign link_type_items = link_type_items | concat: link_type_category.items %}
+    {% endfor %}
+    {% assign subcategories = model_horse_types | concat: content_types | concat: marketplace_types | concat: restriction_types | concat: link_type_items %}
     <!-- 1. Filter Buttons ("All" active by default) -->
     <div id="category-filters" style="margin-bottom: 20px;">
-      <button class="filter-btn active" data-category="all">All (<span class="filter-count">{{ site.posts.size }}</span>)</button>
+
+      <div>
+        <button class="filter-btn active" data-category="all">All (<span class="filter-count">{{ site.posts.size }}</span>)</button>
+        <span id="selected-filters"></span>
+      </div>
+
+      <!-- Buttons not listed in a category data file -->
       {% for category in site.categories %}
         {% assign cat_name = category[0] %}
-        {% if model_horse_types contains cat_name %}
-          <!-- Skip for now, will add to collapsible section -->
-        {% else %}
+        {% unless subcategories contains cat_name %}
           <button class="filter-btn" data-category="{{ cat_name | slugify }}">
             {{ cat_name }} (<span class="filter-count">{{ category[1].size }}</span>)
           </button>
-        {% endif %}
+        {% endunless %}
       {% endfor %}
 
-      <!-- Collapsible section for Types of Model Horse -->
       <div class="category-group">
-        <button class="filter-btn category-toggle" aria-expanded="false">
-          ▶ Types of Model Horse
+        <button class="filter-btn category-toggle" aria-expanded="false" aria-controls="link-type-filters">
+          ▶ Link Type Filters
         </button>
-        <div class="category-items hidden">
+        <div class="category-items hidden" id="link-type-filters">
+          {% for category in site.categories %}
+            {% assign cat_name = category[0] %}
+            {% if link_type_items contains cat_name %}
+              <button class="filter-btn" data-category="{{ cat_name | slugify }}">
+                {{ cat_name }} (<span class="filter-count">{{ category[1].size }}</span>)
+              </button>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="category-group">
+        <button class="filter-btn category-toggle" aria-expanded="false" aria-controls="content-type-filters">
+          ▶ Content Type Filters
+        </button>
+        <div class="category-items hidden" id="content-type-filters">
+          {% for category in site.categories %}
+            {% assign cat_name = category[0] %}
+            {% if content_types contains cat_name %}
+              <button class="filter-btn" data-category="{{ cat_name | slugify }}">
+                {{ cat_name }} (<span class="filter-count">{{ category[1].size }}</span>)
+              </button>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="category-group">
+        <button class="filter-btn category-toggle" aria-expanded="false" aria-controls="manufacturer-filters">
+          ▶ Model Horse Brand/Type Filters
+        </button>
+        <div class="category-items hidden" id="manufacturer-filters">
           {% for category in site.categories %}
             {% assign cat_name = category[0] %}
             {% if model_horse_types contains cat_name %}
@@ -44,10 +86,42 @@ layout: default
           {% endfor %}
         </div>
       </div>
+
+      <div class="category-group">
+        <button class="filter-btn category-toggle" aria-expanded="false" aria-controls="marketplace-filters">
+          ▶ Marketplace Filters
+        </button>
+        <div class="category-items hidden" id="marketplace-filters">
+          {% for category in site.categories %}
+            {% assign cat_name = category[0] %}
+            {% if marketplace_types contains cat_name %}
+              <button class="filter-btn" data-category="{{ cat_name | slugify }}">
+                {{ cat_name }} (<span class="filter-count">{{ category[1].size }}</span>)
+              </button>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="category-group">
+        <button class="filter-btn category-toggle" aria-expanded="false" aria-controls="restriction-filters">
+          ▶ Restriction Filters
+        </button>
+        <div class="category-items hidden" id="restriction-filters">
+          {% for category in site.categories %}
+            {% assign cat_name = category[0] %}
+            {% if restriction_types contains cat_name %}
+              <button class="filter-btn" data-category="{{ cat_name | slugify }}">
+                {{ cat_name }} (<span class="filter-count">{{ category[1].size }}</span>)
+              </button>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
     </div>
 
     <!-- 2. Post List with Data Attributes -->
-    <ul class="post-list" id="post-list">
+    <ul class="post-list" id="post-list" tabindex="0" aria-label="Post list">
       {%- for post in site.posts -%}
         {% assign post_cats = "" %}
         {% for cat in post.categories %}
@@ -71,27 +145,16 @@ document.addEventListener("DOMContentLoaded", function() {
   const posts = document.querySelectorAll(".post-item");
   const allBtn = document.querySelector('.filter-btn[data-category="all"]');
   const filterContainer = document.getElementById("category-filters");
+  const selectedFilters = document.getElementById("selected-filters");
   let selectedCategories = new Set();
 
-  // Handle category toggle (expand/collapse)
+  // Handle category toggles (expand/collapse)
   toggleButtons.forEach(toggleBtn => {
     toggleBtn.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
-      const categoryGroup = toggleBtn.closest(".category-group");
-      const categoryItems = categoryGroup.querySelector(".category-items");
       const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
-      
-      toggleBtn.setAttribute("aria-expanded", !isExpanded);
-      categoryItems.classList.toggle("hidden");
-      
-      // Extract label text (everything after arrow and space)
-      let currentLabel = toggleBtn.textContent.trim();
-      // Remove any leading arrow characters
-      currentLabel = currentLabel.replace(/^[▶▼\s]+/, "").trim();
-      
-      // Set new text with appropriate arrow
-      toggleBtn.textContent = (isExpanded ? "▶ " : "▼ ") + currentLabel;
+      setCategoryGroupDisplay(toggleBtn.closest(".category-group"), !isExpanded);
     });
   });
 
@@ -100,10 +163,7 @@ document.addEventListener("DOMContentLoaded", function() {
       const category = btn.getAttribute("data-category");
 
       if (category === "all") {
-        // Reset all selections
-        selectedCategories.clear();
-        buttons.forEach(b => b.classList.remove("active"));
-        allBtn.classList.add("active");
+        allIsClicked();
       } else {
         // Toggle the clicked category
         allBtn.classList.remove("active");
@@ -113,11 +173,18 @@ document.addEventListener("DOMContentLoaded", function() {
         } else {
           selectedCategories.add(category);
           btn.classList.add("active");
+          const categoryGroup = btn.closest(".category-group");
+          if (categoryGroup) {
+            setCategoryGroupDisplay(categoryGroup, false);
+            if (document.activeElement === btn) {
+              categoryGroup.querySelector(".category-toggle").focus({ preventScroll: true });
+            }
+          }
         }
 
         // If nothing is selected, revert to "All"
         if (selectedCategories.size === 0) {
-          allBtn.classList.add("active");
+          allIsClicked();
         }
       }
 
@@ -125,6 +192,26 @@ document.addEventListener("DOMContentLoaded", function() {
       updateFilterButtons();
     });
   });
+
+  function setCategoryGroupDisplay(categoryGroup, isExpanded) {
+    const toggleBtn = categoryGroup.querySelector(".category-toggle");
+    const categoryItems = categoryGroup.querySelector(".category-items");
+
+    toggleBtn.setAttribute("aria-expanded", isExpanded);
+    categoryItems.classList.toggle("hidden", !isExpanded);
+    const label = toggleBtn.textContent.trim().replace(/^[▶▼]\s*/, "");
+    toggleBtn.textContent = (isExpanded ? "▼ " : "▶ ") + label;
+  }
+
+  function allIsClicked() {
+    selectedCategories.clear();
+    buttons.forEach(b => b.classList.remove("active"));
+    allBtn.classList.add("active");
+
+    toggleButtons.forEach(toggleBtn => {
+      setCategoryGroupDisplay(toggleBtn.closest(".category-group"), false);
+    });
+  }
 
   function filterPosts() {
     posts.forEach(post => {
@@ -146,6 +233,8 @@ document.addEventListener("DOMContentLoaded", function() {
     const focusedButton = document.activeElement;
     const visiblePosts = Array.from(posts).filter(post => post.style.display !== "none");
     const categoryCounts = new Map();
+
+    // Get the count of each category in the visible posts
     visiblePosts.forEach(post => {
       const postCats = new Set(post.getAttribute("data-categories").split(" "));
       postCats.forEach(category => {
@@ -155,7 +244,10 @@ document.addEventListener("DOMContentLoaded", function() {
       });
     });
 
+    // Update the All button with the count of visible posts
     allBtn.querySelector(".filter-count").textContent = visiblePosts.length;
+
+    // Update the category buttons with their respective counts and visibility
     const categoryButtons = Array.from(buttons).filter(btn => btn !== allBtn);
     categoryButtons.forEach(btn => {
       const category = btn.getAttribute("data-category");
@@ -169,11 +261,43 @@ document.addEventListener("DOMContentLoaded", function() {
       }
     });
 
+    Array.from(selectedFilters.children).forEach(btn => {
+      if (!selectedCategories.has(btn.getAttribute("data-category"))) {
+        btn.remove();
+      }
+    });
+
+    selectedCategories.forEach(category => {
+      const original = categoryButtons.find(btn => btn.getAttribute("data-category") === category);
+      let copy = Array.from(selectedFilters.children).find(btn => btn.getAttribute("data-category") === category);
+      if (!copy) {
+        copy = original.cloneNode(true);
+        copy.addEventListener("click", () => {
+          original.click();
+          (original.getClientRects().length ? original : allBtn).focus({ preventScroll: true });
+        });
+        selectedFilters.appendChild(copy);
+      }
+      copy.querySelector(".filter-count").textContent = original.querySelector(".filter-count").textContent;
+    });
+
+    // Sort the buttons based on their counts in descending order
     categoryButtons.sort((a, b) =>
       (categoryCounts.get(b.getAttribute("data-category")) || 0) -
       (categoryCounts.get(a.getAttribute("data-category")) || 0)
     );
-    categoryButtons.forEach(btn => filterContainer.appendChild(btn));
+
+    const categoryGroups = Array.from(filterContainer.querySelectorAll(".category-group"));
+    const mainGroupButtons = categoryButtons.filter(btn => btn.parentElement === filterContainer && btn !== allBtn);
+    const firstCategoryGroup = categoryGroups[0];
+    mainGroupButtons.forEach(btn => filterContainer.insertBefore(btn, firstCategoryGroup));
+
+    categoryGroups.forEach(categoryGroup => {
+      const categoryItems = categoryGroup.querySelector(".category-items");
+      const subcategoryButtons = categoryButtons.filter(btn => categoryItems.contains(btn));
+      subcategoryButtons.forEach(btn => categoryItems.appendChild(btn));
+    });
+
     if (categoryButtons.includes(focusedButton) && focusedButton.style.display !== "none") {
       focusedButton.focus({ preventScroll: true });
     }

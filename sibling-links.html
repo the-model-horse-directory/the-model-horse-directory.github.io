@@ -1,0 +1,34 @@
+---
+layout: default
+permalink: /sibling-links/
+---
+
+<div class="home">
+  <h1 class="page-heading">Sibling Links</h1>
+  <p id="no-sibling-links" hidden>No sibling links found.</p>
+  <noscript><p>JavaScript is required to show sibling links.</p></noscript>
+  <ul class="post-list" id="sibling-list">
+    {% for post in site.posts %}
+      {% assign sibling_links = post.sibling_links | strip %}
+      {% if sibling_links != "" %}
+        <li data-sibling-links="{{ post.sibling_links | escape }}" hidden>
+          {% include post-list-content.html post=post hide_sibling_link=true %}
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const group = new URLSearchParams(window.location.search).get("group");
+  let matches = 0;
+  document.querySelectorAll("#sibling-list [data-sibling-links]").forEach(post => {
+    if (group && post.getAttribute("data-sibling-links") === group) {
+      post.hidden = false;
+      matches++;
+    }
+  });
+  document.getElementById("no-sibling-links").hidden = matches > 0;
+});
+</script>

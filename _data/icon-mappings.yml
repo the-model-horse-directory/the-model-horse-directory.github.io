@@ -1,0 +1,107 @@
+# Social Media & Link Type Icons
+# Maps category names to their icon assets and alt text
+icons:
+  # Basic Types
+  Website:
+    icon: "globe.svg"
+    alt: "Website"
+  Mailing List:
+    icon: "envelope=regular-full.svg"
+    alt: "Mailing List"
+  Forum:
+    icon: "comments-regular-full.svg"
+    alt: "Forum"
+
+  # Podcasts
+  Apple Podcasts:
+    icon: "apple-brands-solid-full.svg"
+    alt: "Apple Podcasts"
+  Spotify:
+    icon: "spotify-brands-solid-full.svg"
+    alt: "Spotify"
+
+  # Hosted Types
+  Discord:
+    icon: "discord-brands-solid-full.svg"
+    alt: "Discord"
+  Etsy:
+    icon: "etsy-brands-solid-full.svg"
+    alt: "Etsy"
+  Patreon:
+    icon: "patreon-brands-solid-full.svg"
+    alt: "Patreon"
+  Pinterest:
+    icon: "pinterest-brands-solid-full.svg"
+    alt: "Pinterest"
+  YouTube:
+    icon: "youtube-brands-solid-full.svg"
+    alt: "YouTube"
+
+  # Social Media
+  Bluesky:
+    icon: "bluesky-brands-solid-full.svg"
+    alt: "Bluesky"
+  Facebook:
+    icon: "facebook-brands-solid-full.svg"
+    alt: "Facebook"
+  Instagram:
+    icon: "instagram-brands-solid-full.svg"
+    alt: "Instagram"
+  Mastodon:
+    icon: "mastodon-brands-solid-full.svg"
+    alt: "Mastodon"
+  Threads:
+    icon: "threads-brands-solid-full.svg"
+    alt: "Threads"
+  TikTok:
+    icon: "tiktok-brands-solid-full.svg"
+    alt: "TikTok"
+  Tumblr:
+    icon: "tumblr-brands-solid-full.svg"
+    alt: "Tumblr"
+  Twitter:
+    icon: "x-twitter-brands-solid-full.svg"
+    alt: "Twitter"
+  
+  # Content Types
+  Model Horses:
+    icon: "horse.svg"
+    alt: "Model Horses"
+  Model Horse Tack:
+    icon: "horseshoe.svg"
+    alt: "Model Horse Tack"
+  Model Horse Props:
+    icon: "cow-solid-full.svg"
+    alt: "Model Horse Props"
+  Tutorials:
+    icon: "interrogation.svg"
+    alt: "Tutorials"
+  Hobby Events:
+    icon: "calendar-days-regular-full.svg"
+    alt: "Hobby Events"
+  Hobby News:
+    icon: "newspaper-regular-full.svg"
+    alt: "Hobby News"
+  Podcast:
+    icon: "podcast-solid-full.svg"
+    alt: "Podcast" 
+
+
+  # Marketplace
+  Can Buy:
+    icon: "cart-shopping-solid-full.svg"
+    alt: "Can Buy"
+  Can Sell:
+    icon: "sack-dollar-solid-full.svg"
+    alt: "Can Sell"
+
+  # Restriction Types
+  Age Restricted:
+    icon: "age-alt.svg"
+    alt: "Age Restricted"
+  Private Group:
+    icon: "user-lock.svg"
+    alt: "Private Group"
+  Paid Membership:
+    icon: "money-wings.svg"
+    alt: "Paid Membership"

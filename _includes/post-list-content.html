@@ -1,0 +1,25 @@
+<div class="post-link">
+  <a href="{{ include.post.target_url }}">
+    {{ include.post.title | escape }}
+  </a>
+
+  <!-- Display category icons for the post -->
+  {% for category in include.post.categories %}
+    {% assign icon_data = site.data.icon-mappings.icons[category] %}
+    {% if icon_data %}
+      <img src="{{ '/assets/' | append: icon_data.icon | relative_url }}" alt="{{ icon_data.alt | escape }}" title="{{ icon_data.alt | escape }}" class="social-icon">
+    {% endif %}
+  {% endfor %}
+
+  <!-- Display post short description -->
+  <span class="post-secondary-link">[<a href="{{ include.post.url | relative_url }}">details</a>]</span>
+  {% assign sibling_links = include.post.sibling_links | strip %}
+  {% if sibling_links != "" and include.hide_sibling_link != true %}
+    <span class="post-secondary-link">[<a href="{{ '/sibling-links/' | relative_url }}?group={{ include.post.sibling_links | url_encode }}">Sibling Links</a>]</span>
+  {% endif %}
+</div>
+
+<!-- Display post date and short description -->
+{%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+<span class="post-meta">{{ include.post.date | date: date_format }}</span>
+{{ include.post.short_description }}

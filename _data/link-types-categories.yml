@@ -1,0 +1,27 @@
+categories:
+  - name: Basic Types
+    items:
+      - Website
+      - Mailing List
+      - Forum
+  - name: Podcasts
+    items:
+      - Apple Podcasts
+      - Spotify
+  - name: Hosted Types
+    items:
+      - Discord
+      - Etsy
+      - Patreon
+      - Pinterest
+      - YouTube
+  - name: Social Media
+    items:
+      - Bluesky
+      - Facebook
+      - Instagram
+      - Mastodon
+      - Threads
+      - TikTok
+      - Tumblr
+      - Twitter
