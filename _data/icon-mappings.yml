@@ -73,8 +73,11 @@ icons:
   Model Horse Props:
     icon: "cow-solid-full.svg"
     alt: "Model Horse Props"
+  Medallions:
+    icon: "horse-head.svg"
+    alt: "Medallions"
   Tutorials:
-    icon: "interrogation.svg"
+    icon: "graduation-cap-solid-full.svg"
     alt: "Tutorials"
   Hobby Events:
     icon: "calendar-days-regular-full.svg"
@@ -85,6 +88,22 @@ icons:
   Podcast:
     icon: "podcast-solid-full.svg"
     alt: "Podcast" 
+  Sculptor:
+    icon: "tools.svg"
+    alt: "Sculptor"
+  Painter/Customizer:
+    icon: "paintbrush-solid-full.svg"
+    alt: "Painter/Customizer"
+  Tackmaker:
+    icon: "hammer-brush.svg"
+    alt: "Tackmaker"
+  Propmaker:
+    icon: "palette.svg"
+    alt: "Propmaker"
+  Hobby Services:
+    icon: "interrogation.svg"
+    alt: "Hobby Services/Supplies"
+
 
 
   # Marketplace
