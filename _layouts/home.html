@@ -24,8 +24,14 @@ layout: default
     <!-- 1. Filter Buttons ("All" active by default) -->
     <div id="category-filters" style="margin-bottom: 20px;">
 
+      <form id="search-form" role="search">
+        <label for="search-input">Search directory</label>
+        <input id="search-input" type="search" placeholder="Type a search and press Enter">
+      </form>
+
       <div>
         <button class="filter-btn active" data-category="all">All (<span class="filter-count">{{ site.posts.size }}</span>)</button>
+        <button type="button" class="filter-btn active" id="search-filter" hidden></button>
         <span id="selected-filters"></span>
       </div>
 
@@ -140,13 +146,35 @@ layout: default
 <!-- 3. Filtering Logic (Multi-Select / "Include" Mode) -->
 <script>
 document.addEventListener("DOMContentLoaded", function() {
-  const buttons = document.querySelectorAll(".filter-btn:not(.category-toggle)");
+  const buttons = document.querySelectorAll(".filter-btn[data-category]");
   const toggleButtons = document.querySelectorAll(".category-toggle");
   const posts = document.querySelectorAll(".post-item");
   const allBtn = document.querySelector('.filter-btn[data-category="all"]');
   const filterContainer = document.getElementById("category-filters");
   const selectedFilters = document.getElementById("selected-filters");
+  const searchForm = document.getElementById("search-form");
+  const searchInput = document.getElementById("search-input");
+  const searchFilter = document.getElementById("search-filter");
   let selectedCategories = new Set();
+  let searchTerm = "";
+
+  if (!filterContainer) return;
+
+  searchForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    searchTerm = searchInput.value.trim();
+    searchInput.value = searchTerm;
+    filterPosts();
+    updateFilterButtons();
+  });
+
+  searchFilter.addEventListener("click", () => {
+    searchTerm = "";
+    searchInput.value = "";
+    filterPosts();
+    updateFilterButtons();
+    searchInput.focus();
+  });
 
   // Handle category toggles (expand/collapse)
   toggleButtons.forEach(toggleBtn => {
@@ -183,7 +211,7 @@ document.addEventListener("DOMContentLoaded", function() {
         }
 
         // If nothing is selected, revert to "All"
-        if (selectedCategories.size === 0) {
+        if (selectedCategories.size === 0 && !searchTerm) {
           allIsClicked();
         }
       }
@@ -205,6 +233,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
   function allIsClicked() {
     selectedCategories.clear();
+    searchTerm = "";
+    searchInput.value = "";
     buttons.forEach(b => b.classList.remove("active"));
     allBtn.classList.add("active");
 
@@ -214,15 +244,12 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 
   function filterPosts() {
+    const normalizedSearch = searchTerm.toLocaleLowerCase();
     posts.forEach(post => {
-      if (selectedCategories.size === 0) {
-        post.style.display = "";
-        return;
-      }
-
       const postCats = post.getAttribute("data-categories").split(" ");
       // Show post only if it includes every selected category
-      const isMatch = Array.from(selectedCategories).every(cat => postCats.includes(cat));
+      const isMatch = Array.from(selectedCategories).every(cat => postCats.includes(cat)) &&
+        post.textContent.toLocaleLowerCase().includes(normalizedSearch);
       post.style.display = isMatch ? "" : "none";
     });
   }
@@ -246,6 +273,10 @@ document.addEventListener("DOMContentLoaded", function() {
 
     // Update the All button with the count of visible posts
     allBtn.querySelector(".filter-count").textContent = visiblePosts.length;
+    allBtn.classList.toggle("active", selectedCategories.size === 0 && !searchTerm);
+    searchFilter.hidden = !searchTerm;
+    searchFilter.textContent = searchTerm;
+    searchFilter.setAttribute("aria-label", "Remove search filter: " + searchTerm);
 
     // Update the category buttons with their respective counts and visibility
     const categoryButtons = Array.from(buttons).filter(btn => btn !== allBtn);
@@ -253,12 +284,7 @@ document.addEventListener("DOMContentLoaded", function() {
       const category = btn.getAttribute("data-category");
       const count = categoryCounts.get(category) || 0;
       btn.querySelector(".filter-count").textContent = count;
-      btn.style.display = count ? "" : "none";
-
-      if (!count && selectedCategories.has(category)) {
-        selectedCategories.delete(category);
-        btn.classList.remove("active");
-      }
+      btn.style.display = count || selectedCategories.has(category) ? "" : "none";
     });
 
     Array.from(selectedFilters.children).forEach(btn => {

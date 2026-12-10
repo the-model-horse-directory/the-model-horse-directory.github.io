@@ -5,6 +5,10 @@ In the olden days of the web there were link archive pages where folks dutifully
 # Summary
 This project will be a text-based directory of manually curated links to all things Model Horse related. Focus is on creating a zero-cost process that can be easily transferred to new owners if something happens to me.
 
+On the home page, enter a search term and press Enter to filter the displayed
+links. Search combines with category filters; click the search term to remove it,
+or click All to clear all filters.
+
 # Setup (Work-in-Progress)
 - GitHub Pages hosting (https://docs.github.com/en/pages), no custom domain name.
 - Static site generation via Jekyll (https://jekyllrb.com/)
