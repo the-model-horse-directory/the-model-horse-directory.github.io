@@ -22,6 +22,7 @@ content_types:
   - Painter/Customizer
   - Tackmaker
   - Propmaker
+  - Hobby Services/Supplies
 
 categories:
   - name: Basic Types
