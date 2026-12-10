@@ -77,7 +77,7 @@ icons:
     icon: "horse-head.svg"
     alt: "Medallions"
   Tutorials:
-    icon: "graduation-cap-solid-full.svg"
+    icon: "graduation-cap.svg"
     alt: "Tutorials"
   Hobby Events:
     icon: "calendar-days-regular-full.svg"
