@@ -6,7 +6,7 @@ icons:
     icon: "globe.svg"
     alt: "Website"
   Mailing List:
-    icon: "envelope=regular-full.svg"
+    icon: "envelope-regular-full.svg"
     alt: "Mailing List"
   Forum:
     icon: "comments-regular-full.svg"
