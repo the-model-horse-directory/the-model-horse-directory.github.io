@@ -1,0 +1,9 @@
+---
+layout: post
+title: Model Equine Phono Showers Association (MEPSA)
+date: 2026-12-09 20:00:00 -0500
+last_validated: 2026-12-09 20:00:00 -0500
+categories: [Website, Model Horses, Hobby Events]
+short_description: The mission of the Model Equine Photo Showers Association is to serve as an inclusive organization to promote photo showing in the model horse hobby.
+target_url: https://mepsa.club/
+---
