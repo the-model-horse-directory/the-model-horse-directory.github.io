@@ -1,0 +1,9 @@
+---
+layout: post
+title: Identify Your Hagen-Renaker
+date: 2026-12-10 20:00:00 -0500
+last_validated: 2026-12-10 20:00:00 -0500
+categories: [Website, Model Horses, Hagen-Renaker]
+short_description: This site, created and run by a fellow collector, currently focuses on the many horse figurines created by the Hagen-Renaker company of San Dimas, California. There are hundreds of photos here to drool over and information on every Hagen-Renaker horse figurine that I know to exist.
+target_url: https://www.identifyyourbreyer.com/IDYHR/index.html
+---
