@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Breyer Horse Netowork
+title: Breyer Horse Network
 date: 2026-12-08 20:00:00 -0500
 last_validated: 2026-12-08 20:00:00 -0500
 categories: [YouTube, Model Horses, Model Horse Tack, Model Horse Props, Tutorials, Breyers]
