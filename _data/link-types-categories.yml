@@ -1,4 +1,9 @@
 categories:
+  - name: Status
+    items:
+      - Active
+      - Inactive
+      - Wayback Machine
   - name: Basic Types
     items:
       - Website

@@ -3,7 +3,7 @@ layout: post
 title: Totally Online Photo Show Association (TOPSA)
 date: 2026-12-09 20:00:00 -0500
 last_validated: 2026-12-09 20:00:00 -0500
-categories: [Mailing List, Model Horses, Hobby Events]
+categories: [Active, Mailing List, Model Horses, Hobby Events]
 short_description: We are the oldest (est.in 1999) and longest-running online model horse photo show dedicated to the hobby of model horse collectibles in a variety of makes, manufacturers, & finishes— including Breyer, Peter Stone, artist resins, porcelain/china, customized model horses (including vintage models), CollectA, and more!
 target_url: https://groups.io/g/TOPSA
 ---

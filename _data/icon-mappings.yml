@@ -1,6 +1,16 @@
 # Social Media & Link Type Icons
 # Maps category names to their icon assets and alt text
 icons:
+  # Status
+  Active:
+    icon: "check-circle.svg"
+    alt: "Active"
+  Inactive:
+    icon: "skull.svg"
+    alt: "Inactive"
+  Wayback Machine:
+    icon: "time-past.svg"
+    alt: "Wayback Machine"
   # Basic Types
   Website:
     icon: "globe.svg"

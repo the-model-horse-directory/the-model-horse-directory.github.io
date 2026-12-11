@@ -1,14 +1,17 @@
 ---
 layout: post
 title: Name
-date: 2026-12-10 20:00:00 -0500
-last_validated: 2026-12-10 20:00:00 -0500
-categories: [Website, Model Horses]
+date: 2026-12-11 20:00:00 -0500
+last_validated: 2026-12-11 20:00:00 -0500
+categories: [Active, Website, Model Horses]
 short_description: blah
 notes: blah
 target_url: https://www.google.com/
 sibling_links: 
 ---
+
+- Inactive
+- Wayback Machine
 
 content_types:
   - Model Horses
@@ -53,28 +56,36 @@ categories:
       - Tumblr
       - Twitter
 
-manufacturers:
 - Animal Artistry
 - Artist Resins
 - Beswick/Royal Dalton
 - Breyers
+- Bullyland
 - Cheval
 - China/Clinkies
 - CollectA
 - Copperfox
 - Creata
 - Customs
+- Elastolin
 - Hagen-Renaker
 - Hartlands
 - Horsing Around
 - Julip
 - Lakeshore
+- Maia & Borges
 - Magpie
+- Mojö
 - My Little Pony
 - North Light
+- Papo
 - Safari Ltd.
+- Southlands Replicas
 - Schleich
 - Stones
+- Trail of Painted Ponies
+- WIA
+- Windstones
 
 marketplace_types:
   - Can Buy

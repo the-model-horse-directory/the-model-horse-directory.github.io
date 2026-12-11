@@ -3,7 +3,7 @@ layout: post
 title: CollectA
 date: 2026-12-09 20:00:00 -0500
 last_validated: 2026-12-09 20:00:00 -0500
-categories: [Website, Model Horses, Model Horse Tack, Model Horse Props, CollectA]
+categories: [Active, Website, Model Horses, Model Horse Tack, Model Horse Props, CollectA]
 short_description: We are one of the world's largest makers of toy animal replicas. Our products are of the highest quality in both sculpture and painting.
 notes: Interstingly, you can't actually buy them here.
 target_url: https://www.collecta.biz/en/collections/horse-country
