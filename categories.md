@@ -14,7 +14,7 @@ permalink: /categories/
           <li>
             {% assign icon_data = site.data.icon-mappings.icons[item] %}
             {% if icon_data %}
-              <img src="{{ '/assets/' | append: icon_data.icon | relative_url }}" alt="{{ icon_data.alt | escape }}" title="{{ icon_data.alt | escape }}" class="social-icon">
+              <img src="{{ '/assets/svgs/' | append: icon_data.icon | relative_url }}" alt="{{ icon_data.alt | escape }}" title="{{ icon_data.alt | escape }}" class="social-icon">
             {% endif %}
             {{ item }}
           </li>
@@ -30,7 +30,7 @@ permalink: /categories/
     <li>
       {% assign icon_data = site.data.icon-mappings.icons[type] %}
       {% if icon_data %}
-        <img src="{{ '/assets/' | append: icon_data.icon | relative_url }}" alt="{{ icon_data.alt | escape }}" title="{{ icon_data.alt | escape }}" class="social-icon">
+        <img src="{{ '/assets/svgs/' | append: icon_data.icon | relative_url }}" alt="{{ icon_data.alt | escape }}" title="{{ icon_data.alt | escape }}" class="social-icon">
       {% endif %}
       {{ type }}
     </li>
@@ -43,7 +43,7 @@ permalink: /categories/
     <li>
       {% assign icon_data = site.data.icon-mappings.icons[type] %}
       {% if icon_data %}
-        <img src="{{ '/assets/' | append: icon_data.icon | relative_url }}" alt="{{ icon_data.alt | escape }}" title="{{ icon_data.alt | escape }}" class="social-icon">
+        <img src="{{ '/assets/svgs/' | append: icon_data.icon | relative_url }}" alt="{{ icon_data.alt | escape }}" title="{{ icon_data.alt | escape }}" class="social-icon">
       {% endif %}
       {{ type }}
     </li>
@@ -56,7 +56,7 @@ permalink: /categories/
     <li>
       {% assign icon_data = site.data.icon-mappings.icons[type] %}
       {% if icon_data %}
-        <img src="{{ '/assets/' | append: icon_data.icon | relative_url }}" alt="{{ icon_data.alt | escape }}" title="{{ icon_data.alt | escape }}" class="social-icon">
+        <img src="{{ '/assets/svgs/' | append: icon_data.icon | relative_url }}" alt="{{ icon_data.alt | escape }}" title="{{ icon_data.alt | escape }}" class="social-icon">
       {% endif %}
       {{ type }}
     </li>
@@ -69,7 +69,7 @@ permalink: /categories/
     <li>
       {% assign icon_data = site.data.icon-mappings.icons[manufacturer] %}
       {% if icon_data %}
-        <img src="{{ '/assets/' | append: icon_data.icon | relative_url }}" alt="{{ icon_data.alt | escape }}" title="{{ icon_data.alt | escape }}" class="social-icon">
+        <img src="{{ '/assets/svgs/' | append: icon_data.icon | relative_url }}" alt="{{ icon_data.alt | escape }}" title="{{ icon_data.alt | escape }}" class="social-icon">
       {% endif %}
       {{ manufacturer }}
     </li>

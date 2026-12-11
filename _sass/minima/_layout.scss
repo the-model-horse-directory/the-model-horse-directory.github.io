@@ -265,6 +265,10 @@
   color: $grey-color;
 }
 
+.post-note {
+  color: #028a1b;
+}
+
 .post-link {
   display: block;
   @include relative-font-size(1.25);

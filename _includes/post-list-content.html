@@ -7,7 +7,7 @@
   {% for category in include.post.categories %}
     {% assign icon_data = site.data.icon-mappings.icons[category] %}
     {% if icon_data %}
-      <img src="{{ '/assets/' | append: icon_data.icon | relative_url }}" alt="{{ icon_data.alt | escape }}" title="{{ icon_data.alt | escape }}" class="social-icon">
+      <img src="{{ '/assets/svgs/' | append: icon_data.icon | relative_url }}" alt="{{ icon_data.alt | escape }}" title="{{ icon_data.alt | escape }}" class="social-icon">
     {% endif %}
   {% endfor %}
 
@@ -22,4 +22,4 @@
 <!-- Display post date and short description -->
 {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
 <span class="post-meta">{{ include.post.date | date: date_format }}</span>
-{{ include.post.short_description }}
+{{ include.post.short_description }}  {% if include.post.notes %}<span class="post-note">({{ include.post.notes }})</span>{% endif %}
