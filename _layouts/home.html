@@ -25,8 +25,8 @@ layout: default
     <div id="category-filters" style="margin-bottom: 20px;">
 
       <form id="search-form" role="search">
-        <label for="search-input">Search directory</label>
-        <input id="search-input" type="search" placeholder="Type a search and press Enter">
+        <label for="search-input">Search Directory</label>
+        <input id="search-input" type="search" placeholder="Type a word, press Enter">
       </form>
 
       <div>
@@ -45,11 +45,16 @@ layout: default
         {% endunless %}
       {% endfor %}
 
-      <div class="category-group">
-        <button class="filter-btn category-toggle" aria-expanded="false" aria-controls="link-type-filters">
-          ▶ Link Type Filters
-        </button>
-        <div class="category-items hidden" id="link-type-filters">
+      <div class="category-tabs" role="tablist" aria-label="Filter categories">
+        <button type="button" class="category-tab" role="tab" id="link-type-tab" aria-selected="true" aria-controls="link-type-filters">Link Types</button>
+        <button type="button" class="category-tab" role="tab" id="content-type-tab" aria-selected="false" aria-controls="content-type-filters" tabindex="-1">Content Types</button>
+        <button type="button" class="category-tab" role="tab" id="manufacturer-tab" aria-selected="false" aria-controls="manufacturer-filters" tabindex="-1">Model Horse Brands/Types</button>
+        <button type="button" class="category-tab" role="tab" id="marketplace-tab" aria-selected="false" aria-controls="marketplace-filters" tabindex="-1">Marketplace Options</button>
+        <button type="button" class="category-tab" role="tab" id="restriction-tab" aria-selected="false" aria-controls="restriction-filters" tabindex="-1">Site Restrictions</button>
+      </div>
+
+      <div class="category-panels">
+        <div class="category-items" id="link-type-filters" role="tabpanel" aria-labelledby="link-type-tab">
           {% for category in site.categories %}
             {% assign cat_name = category[0] %}
             {% if link_type_items contains cat_name %}
@@ -59,13 +64,7 @@ layout: default
             {% endif %}
           {% endfor %}
         </div>
-      </div>
-
-      <div class="category-group">
-        <button class="filter-btn category-toggle" aria-expanded="false" aria-controls="content-type-filters">
-          ▶ Content Type Filters
-        </button>
-        <div class="category-items hidden" id="content-type-filters">
+        <div class="category-items" id="content-type-filters" role="tabpanel" aria-labelledby="content-type-tab" hidden>
           {% for category in site.categories %}
             {% assign cat_name = category[0] %}
             {% if content_types contains cat_name %}
@@ -75,13 +74,7 @@ layout: default
             {% endif %}
           {% endfor %}
         </div>
-      </div>
-
-      <div class="category-group">
-        <button class="filter-btn category-toggle" aria-expanded="false" aria-controls="manufacturer-filters">
-          ▶ Model Horse Brand/Type Filters
-        </button>
-        <div class="category-items hidden" id="manufacturer-filters">
+        <div class="category-items" id="manufacturer-filters" role="tabpanel" aria-labelledby="manufacturer-tab" hidden>
           {% for category in site.categories %}
             {% assign cat_name = category[0] %}
             {% if model_horse_types contains cat_name %}
@@ -91,13 +84,7 @@ layout: default
             {% endif %}
           {% endfor %}
         </div>
-      </div>
-
-      <div class="category-group">
-        <button class="filter-btn category-toggle" aria-expanded="false" aria-controls="marketplace-filters">
-          ▶ Marketplace Filters
-        </button>
-        <div class="category-items hidden" id="marketplace-filters">
+        <div class="category-items" id="marketplace-filters" role="tabpanel" aria-labelledby="marketplace-tab" hidden>
           {% for category in site.categories %}
             {% assign cat_name = category[0] %}
             {% if marketplace_types contains cat_name %}
@@ -107,13 +94,7 @@ layout: default
             {% endif %}
           {% endfor %}
         </div>
-      </div>
-
-      <div class="category-group">
-        <button class="filter-btn category-toggle" aria-expanded="false" aria-controls="restriction-filters">
-          ▶ Restriction Filters
-        </button>
-        <div class="category-items hidden" id="restriction-filters">
+        <div class="category-items" id="restriction-filters" role="tabpanel" aria-labelledby="restriction-tab" hidden>
           {% for category in site.categories %}
             {% assign cat_name = category[0] %}
             {% if restriction_types contains cat_name %}
@@ -147,7 +128,10 @@ layout: default
 <script>
 document.addEventListener("DOMContentLoaded", function() {
   const buttons = document.querySelectorAll(".filter-btn[data-category]");
-  const toggleButtons = document.querySelectorAll(".category-toggle");
+  const categoryTabs = Array.from(document.querySelectorAll(".category-tab"));
+  const categoryTabList = document.querySelector(".category-tabs");
+  const categoryPanelContainer = document.querySelector(".category-panels");
+  const categoryPanels = document.querySelectorAll(".category-items");
   const posts = document.querySelectorAll(".post-item");
   const allBtn = document.querySelector('.filter-btn[data-category="all"]');
   const filterContainer = document.getElementById("category-filters");
@@ -176,13 +160,20 @@ document.addEventListener("DOMContentLoaded", function() {
     searchInput.focus();
   });
 
-  // Handle category toggles (expand/collapse)
-  toggleButtons.forEach(toggleBtn => {
-    toggleBtn.addEventListener("click", (e) => {
+  categoryTabs.forEach(tab => {
+    tab.addEventListener("click", () => selectCategoryTab(tab));
+    tab.addEventListener("keydown", (e) => {
+      const visibleTabs = categoryTabs.filter(categoryTab => !categoryTab.hidden);
+      const index = visibleTabs.indexOf(tab);
+      let nextIndex;
+      if (e.key === "ArrowRight") nextIndex = (index + 1) % visibleTabs.length;
+      else if (e.key === "ArrowLeft") nextIndex = (index - 1 + visibleTabs.length) % visibleTabs.length;
+      else if (e.key === "Home") nextIndex = 0;
+      else if (e.key === "End") nextIndex = visibleTabs.length - 1;
+      else return;
       e.preventDefault();
-      e.stopPropagation();
-      const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
-      setCategoryGroupDisplay(toggleBtn.closest(".category-group"), !isExpanded);
+      visibleTabs[nextIndex].focus();
+      selectCategoryTab(visibleTabs[nextIndex]);
     });
   });
 
@@ -201,13 +192,6 @@ document.addEventListener("DOMContentLoaded", function() {
         } else {
           selectedCategories.add(category);
           btn.classList.add("active");
-          const categoryGroup = btn.closest(".category-group");
-          if (categoryGroup) {
-            setCategoryGroupDisplay(categoryGroup, false);
-            if (document.activeElement === btn) {
-              categoryGroup.querySelector(".category-toggle").focus({ preventScroll: true });
-            }
-          }
         }
 
         // If nothing is selected, revert to "All"
@@ -221,14 +205,13 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   });
 
-  function setCategoryGroupDisplay(categoryGroup, isExpanded) {
-    const toggleBtn = categoryGroup.querySelector(".category-toggle");
-    const categoryItems = categoryGroup.querySelector(".category-items");
-
-    toggleBtn.setAttribute("aria-expanded", isExpanded);
-    categoryItems.classList.toggle("hidden", !isExpanded);
-    const label = toggleBtn.textContent.trim().replace(/^[▶▼]\s*/, "");
-    toggleBtn.textContent = (isExpanded ? "▼ " : "▶ ") + label;
+  function selectCategoryTab(selectedTab) {
+    categoryTabs.forEach(tab => {
+      const selected = tab === selectedTab;
+      tab.setAttribute("aria-selected", selected);
+      tab.tabIndex = selected ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+    });
   }
 
   function allIsClicked() {
@@ -237,10 +220,6 @@ document.addEventListener("DOMContentLoaded", function() {
     searchInput.value = "";
     buttons.forEach(b => b.classList.remove("active"));
     allBtn.classList.add("active");
-
-    toggleButtons.forEach(toggleBtn => {
-      setCategoryGroupDisplay(toggleBtn.closest(".category-group"), false);
-    });
   }
 
   function filterPosts() {
@@ -287,6 +266,24 @@ document.addEventListener("DOMContentLoaded", function() {
       btn.style.display = count || selectedCategories.has(category) ? "" : "none";
     });
 
+    const selectedTab = categoryTabs.find(tab => tab.getAttribute("aria-selected") === "true");
+    const selectedPanel = selectedTab && document.getElementById(selectedTab.getAttribute("aria-controls"));
+    const focusInSelectedGroup = selectedTab && (focusedButton === selectedTab || selectedPanel.contains(focusedButton));
+    categoryTabs.forEach(tab => {
+      const panel = document.getElementById(tab.getAttribute("aria-controls"));
+      tab.hidden = !Array.from(panel.querySelectorAll(".filter-btn[data-category]"))
+        .some(btn => btn.style.display !== "none");
+    });
+    const visibleTabs = categoryTabs.filter(tab => !tab.hidden);
+    categoryTabList.hidden = visibleTabs.length === 0;
+    categoryPanelContainer.hidden = visibleTabs.length === 0;
+    if (!selectedTab || selectedTab.hidden) {
+      selectCategoryTab(visibleTabs[0]);
+      if (focusInSelectedGroup) {
+        (visibleTabs[0] || allBtn).focus({ preventScroll: true });
+      }
+    }
+
     Array.from(selectedFilters.children).forEach(btn => {
       if (!selectedCategories.has(btn.getAttribute("data-category"))) {
         btn.remove();
@@ -313,18 +310,15 @@ document.addEventListener("DOMContentLoaded", function() {
       (categoryCounts.get(a.getAttribute("data-category")) || 0)
     );
 
-    const categoryGroups = Array.from(filterContainer.querySelectorAll(".category-group"));
     const mainGroupButtons = categoryButtons.filter(btn => btn.parentElement === filterContainer && btn !== allBtn);
-    const firstCategoryGroup = categoryGroups[0];
-    mainGroupButtons.forEach(btn => filterContainer.insertBefore(btn, firstCategoryGroup));
+    mainGroupButtons.forEach(btn => filterContainer.insertBefore(btn, categoryTabList));
 
-    categoryGroups.forEach(categoryGroup => {
-      const categoryItems = categoryGroup.querySelector(".category-items");
+    categoryPanels.forEach(categoryItems => {
       const subcategoryButtons = categoryButtons.filter(btn => categoryItems.contains(btn));
       subcategoryButtons.forEach(btn => categoryItems.appendChild(btn));
     });
 
-    if (categoryButtons.includes(focusedButton) && focusedButton.style.display !== "none") {
+    if (categoryButtons.includes(focusedButton) && focusedButton.getClientRects().length) {
       focusedButton.focus({ preventScroll: true });
     }
   }

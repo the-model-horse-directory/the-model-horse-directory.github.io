@@ -7,7 +7,8 @@ This project will be a text-based directory of manually curated links to all thi
 
 On the home page, enter a search term and press Enter to filter the displayed
 links. Search combines with category filters; click the search term to remove it,
-or click All to clear all filters.
+or click All to clear all filters. Use the category tabs to switch between
+groups of filter buttons; tabs with no available filters are hidden.
 
 # Setup (Work-in-Progress)
 - GitHub Pages hosting (https://docs.github.com/en/pages), no custom domain name.

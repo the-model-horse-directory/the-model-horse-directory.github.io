@@ -30,36 +30,54 @@
 }
 
 /**
- * Collapsible category groups
+ * Category tabs and filter panels
  */
-.category-group {
+.category-tabs {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 4px;
+
+  &[hidden] {
+    display: none;
+  }
 }
 
-.category-toggle {
+.category-tab {
+  background-color: #f0f0f0;
+  border: 1px solid #d5d5d5;
+  border-radius: 4px 4px 0 0;
+  color: #424242;
+  cursor: pointer;
   font-size: 12px;
   font-weight: 600;
-  align-self: flex-start;
-  padding: 3px 8px;
-  
+  padding: 6px 10px;
+
   &:hover {
-    background-color: #efefef;
+    background-color: #e5e5e5;
   }
+
+  &[aria-selected="true"] {
+    background-color: #2a7ae2;
+    border-color: #2a7ae2;
+    color: #ffffff;
+  }
+}
+
+.category-panels {
+  border: 1px solid #d5d5d5;
+  border-radius: 0 4px 4px 4px;
+  padding: 12px;
 }
 
 .category-items {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding-left: 12px;
-  margin-bottom: 6px;
-  
-  &.hidden {
+
+  &[hidden] {
     display: none;
   }
-  
+
   .filter-btn {
     margin: 0;
   }

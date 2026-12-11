@@ -37,19 +37,6 @@ permalink: /categories/
   {% endfor %}
 </ul>
 
-<h3>Model Horse Types</h3>
-<ul>
-  {% for manufacturer in site.data["manufacturer-categories"].manufacturers %}
-    <li>
-      {% assign icon_data = site.data.icon-mappings.icons[manufacturer] %}
-      {% if icon_data %}
-        <img src="{{ '/assets/' | append: icon_data.icon | relative_url }}" alt="{{ icon_data.alt | escape }}" title="{{ icon_data.alt | escape }}" class="social-icon">
-      {% endif %}
-      {{ manufacturer }}
-    </li>
-  {% endfor %}
-</ul>
-
 <h3>Marketplace Type</h3>
 <ul>
   {% for type in site.data["marketplace-categories"].marketplace_types %}
@@ -72,6 +59,19 @@ permalink: /categories/
         <img src="{{ '/assets/' | append: icon_data.icon | relative_url }}" alt="{{ icon_data.alt | escape }}" title="{{ icon_data.alt | escape }}" class="social-icon">
       {% endif %}
       {{ type }}
+    </li>
+  {% endfor %}
+</ul>
+
+<h3>Model Horse Types</h3>
+<ul>
+  {% for manufacturer in site.data["manufacturer-categories"].manufacturers %}
+    <li>
+      {% assign icon_data = site.data.icon-mappings.icons[manufacturer] %}
+      {% if icon_data %}
+        <img src="{{ '/assets/' | append: icon_data.icon | relative_url }}" alt="{{ icon_data.alt | escape }}" title="{{ icon_data.alt | escape }}" class="social-icon">
+      {% endif %}
+      {{ manufacturer }}
     </li>
   {% endfor %}
 </ul>
