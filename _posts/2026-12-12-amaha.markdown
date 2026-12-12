@@ -1,0 +1,10 @@
+---
+layout: post
+title: American Model Arabian Horse Association (AMAHA)
+date: 2026-12-21 12:00:00 -0500
+last_validated: 2026-12-12 12:00:00 -0500
+categories: [Active, Website, Model Horses, Hobby Events, Paid Membership]
+short_description: ​Founded in 1975. MPPAC merged in 1991 and MARC merged in 1996. AMAHA has been THE club for Model Arabians and their owners since 1975! 2026 marks our 51st year. We are a model horse club specifically aimed towards the collecting, exhibition and pedigree assignment of Arabian and Part-Arabian models. Members participate in bi-monthly shows, the AMAHA Nationals, End of Year Awards, Point Accolades, and receive our quarterly newsletter, the Desert Horse Review.
+notes: Home of The Desert Horse Review, the official newsletter of the American Model Arabian Horse Association. The DHR is one of the longest running newsletters in the model horse hobby, and is issued quarterly.
+target_url: https://amaha-modelarabians.weebly.com/
+---
