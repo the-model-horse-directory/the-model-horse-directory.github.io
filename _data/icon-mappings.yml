@@ -21,6 +21,9 @@ icons:
   Forum:
     icon: "comments-regular-full.svg"
     alt: "Forum"
+  Auctions:
+    icon: "auction.svg"
+    alt: "Auctions"
 
   # Podcasts
   Apple Podcasts:
@@ -113,8 +116,9 @@ icons:
   Hobby Services/Supplies:
     icon: "interrogation.svg"
     alt: "Hobby Services/Supplies"
-
-
+  Hobby Resources:
+    icon: "apple-books.svg"
+    alt: "Hobby Resources"
 
   # Marketplace
   Can Buy:

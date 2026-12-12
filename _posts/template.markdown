@@ -27,6 +27,8 @@ content_types:
   - Tackmaker
   - Propmaker
   - Hobby Services/Supplies
+  - Hobby Resources
+  - Auctions
 
 categories:
   - name: Basic Types
