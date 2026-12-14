@@ -81,6 +81,7 @@ categories:
 - My Little Pony
 - North Light
 - Papo
+- Royal Worcester
 - Safari Ltd.
 - Southlands Replicas
 - Schleich
